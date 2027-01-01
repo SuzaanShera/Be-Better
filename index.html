@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#121923">
+  <link rel="manifest" href="./manifest.json">
+
+<link rel="apple-touch-icon" href="./logo.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Be Better">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Be Better — A Journey Towards Growth</title>
 
 <style>
@@ -166,5 +174,13 @@ Be Better.
 <p>Small steps. Meaningful growth.</p>
 <p style="margin-top:10px">© 2027 Be Better. All rights reserved.</p>
 </footer>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.log("Service Worker:", error));
+  });
+}
+</script>
 </body>
 </html>
