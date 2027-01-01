@@ -4,348 +4,167 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#121923">
-
 <title>Be Better — A Journey Towards Growth</title>
-<meta name="description" content="Be Better — Your daily companion for improving your Imaan, Personality, Financial Life and Health.">
 
 <style>
 :root {
   --bg:#121923;
   --card:#1B2734;
-  --navy:#243449;
   --cream:#EAE4D9;
   --muted:#A5A8AA;
   --line:#354252;
 }
-* {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
-body {
-  background:var(--bg);
-  color:var(--cream);
-  font-family:Arial,sans-serif;
-  line-height:1.7;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:Arial,sans-serif;line-height:1.7}
+
+header{
+max-width:1150px;margin:auto;padding:22px 6%;
+display:flex;align-items:center;justify-content:space-between
 }
-header {
-  max-width:1150px;
-  margin:auto;
-  padding:22px 6%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+.logo{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:750}
+.logo img{width:38px;height:38px;object-fit:contain}
+nav{display:flex;gap:25px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+
+.hero{
+max-width:1150px;margin:auto;padding:75px 6% 90px;
+display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px
 }
-.logo {font-size:25px;font-weight:750;letter-spacing:-1px}
-nav {display:flex;gap:25px}
-nav a {
-  color:var(--muted);
-  text-decoration:none;
-  font-size:14px;
-}
-nav a:hover {color:var(--cream)}
-.hero {
-  max-width:1150px;
-  margin:auto;
-  padding:75px 6% 90px;
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  align-items:center;
-  gap:55px;
-}
-.eyebrow {
-  color:var(--muted);
-  font-size:12px;
-  letter-spacing:2px;
-  margin-bottom:20px;
-}
-h1 {
-  font-family:Georgia,serif;
-  font-size:clamp(43px,6vw,70px);
-  line-height:1.13;
-  font-weight:500;
-  letter-spacing:-2px;
-}
-.hero p {
-  color:var(--muted);
-  font-size:16px;
-  margin:23px 0;
-  max-width:490px;
-}
-.btn {
-  display:inline-block;
-  background:var(--cream);
-  color:var(--bg);
-  text-decoration:none;
-  padding:14px 25px;
-  border-radius:9px;
-  font-weight:bold;
-  margin-top:10px;
-}
-.btn:hover {opacity:.85}
-.hero-card {
-  background:var(--card);
-  border:1px solid #283544;
-  border-radius:25px;
-  padding:35px;
-  text-align:center;
-}
-.symbol {
-  font-size:75px;
-  line-height:1.4;
-  margin-bottom:12px;
-}
-.hero-card h2 {
-  font-family:Georgia,serif;
-  font-size:35px;
-}
-.hero-card p {font-size:14px;margin:8px auto}
-section {
-  max-width:1150px;
-  margin:auto;
-  padding:65px 6%;
-}
-.section-title {
-  font-family:Georgia,serif;
-  font-size:37px;
-  font-weight:500;
-  margin-bottom:12px;
-}
-.subtitle {
-  color:var(--muted);
-  max-width:600px;
-  margin-bottom:35px;
-}
-.pillars {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:18px;
-}
-.pillar {
-  background:var(--card);
-  padding:28px;
-  border:1px solid #283544;
-  border-radius:19px;
-}
-.pillar-icon {
-  font-size:29px;
-  margin-bottom:12px;
-}
-.pillar h3 {
-  font-family:Georgia,serif;
-  font-size:23px;
-  margin-bottom:8px;
-}
-.pillar p {color:var(--muted);font-size:14px}
-.showcase {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:25px;
-  align-items:center;
-}
-.showcase-image {
-  background:var(--card);
-  border-radius:22px;
-  overflow:hidden;
-  border:1px solid var(--line);
-  min-height:200px;
-}
-.showcase-image img {
-  width:100%;
-  display:block;
-}
-.showcase-image .placeholder {
-  padding:45px 20px;
-  text-align:center;
-  color:var(--muted);
-}
-.showcase-copy h2 {
-  font-family:Georgia,serif;
-  font-size:34px;
-  font-weight:500;
-  margin-bottom:15px;
-}
-.showcase-copy p {color:var(--muted)}
-.feature-list {
-  margin-top:20px;
-  list-style:none;
-}
-.feature-list li {
-  padding:9px 0;
-  border-bottom:1px solid var(--line);
-  color:var(--cream);
-}
-.download-section {
-  text-align:center;
-  background:var(--card);
-  border-radius:24px;
-  margin:55px auto 80px;
-  padding:65px 25px;
-  border:1px solid #283544;
-}
-.download-section p {
-  color:var(--muted);
-  margin:15px auto;
-  max-width:550px;
-}
-footer {
-  border-top:1px solid var(--line);
-  text-align:center;
-  padding:35px 15px;
-  color:var(--muted);
-  font-size:13px;
-}
-footer strong {color:var(--cream)}
-@media(max-width:750px) {
-  nav {gap:13px}
-  nav a {font-size:12px}
-  .hero {grid-template-columns:1fr;padding-top:45px}
-  .showcase {grid-template-columns:1fr}
-  .pillars {grid-template-columns:1fr}
-  .hero-card {padding:28px}
+.eyebrow{color:var(--muted);font-size:12px;letter-spacing:2px;margin-bottom:20px}
+h1{font-family:Georgia,serif;font-size:clamp(43px,6vw,70px);line-height:1.13;font-weight:500}
+.hero p{color:var(--muted);font-size:16px;margin:23px 0;max-width:490px}
+.btn{display:inline-block;background:var(--cream);color:var(--bg);text-decoration:none;padding:14px 25px;border-radius:9px;font-weight:bold;margin-top:10px}
+.hero-card{background:var(--card);border:1px solid #283544;border-radius:25px;padding:35px;text-align:center}
+.hero-logo{width:110px;height:110px;object-fit:contain;margin-bottom:12px}
+.hero-card h2{font-family:Georgia,serif;font-size:35px}
+.hero-card p{font-size:14px;margin:8px auto}
+
+section{max-width:1150px;margin:auto;padding:65px 6%}
+.section-title{font-family:Georgia,serif;font-size:37px;font-weight:500;margin-bottom:12px}
+.subtitle{color:var(--muted);max-width:600px;margin-bottom:35px}
+.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pillar{background:var(--card);padding:28px;border:1px solid #283544;border-radius:19px}
+.pillar-icon{font-size:29px;margin-bottom:12px}
+.pillar h3{font-family:Georgia,serif;font-size:23px;margin-bottom:8px}
+.pillar p{color:var(--muted);font-size:14px}
+
+.showcase{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+.showcase-image{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:200px}
+.showcase-image img{width:100%;height:auto;display:block}
+.placeholder{padding:45px 20px;text-align:center;color:var(--muted)}
+.showcase-copy h2{font-family:Georgia,serif;font-size:34px;font-weight:500;margin-bottom:15px}
+.showcase-copy p{color:var(--muted)}
+.feature-list{margin-top:20px;list-style:none}
+.feature-list li{padding:9px 0;border-bottom:1px solid var(--line)}
+
+.download-section{text-align:center;background:var(--card);border-radius:24px;margin:55px auto 80px;padding:65px 25px;border:1px solid #283544}
+.download-section p{color:var(--muted);margin:15px auto;max-width:550px}
+footer{border-top:1px solid var(--line);text-align:center;padding:35px 15px;color:var(--muted);font-size:13px}
+footer strong{color:var(--cream)}
+
+@media(max-width:750px){
+nav{gap:13px}
+nav a{font-size:12px}
+.hero{grid-template-columns:1fr;padding-top:45px}
+.showcase{grid-template-columns:1fr}
+.pillars{grid-template-columns:1fr}
+.hero-card{padding:28px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-  <div class="logo">⌁ Be Better.</div>
-  <nav>
-    <a href="#pillars">Pillars</a>
-    <a href="#journey">Journey</a>
-    <a href="#download">Download</a>
-  </nav>
+<div class="logo">
+<img src="logo.png" alt="Be Better logo">
+Be Better.
+</div>
+<nav>
+<a href="#pillars">Pillars</a>
+<a href="#journey">Journey</a>
+<a href="#download">Download</a>
+</nav>
 </header>
 
 <main>
-
 <section class="hero">
-  <div>
-    <div class="eyebrow">YOUR DAILY SELF-IMPROVEMENT COMPANION</div>
-    <h1>Become better.<br>Live with purpose.</h1>
-    <p>
-      A meaningful journey towards improving your
-      Imaan, Personality, Financial Life and Health.
-      One day, one habit and one step at a time.
-    </p>
-    <a class="btn" href="#download">Discover Be Better →</a>
-  </div>
+<div>
+<div class="eyebrow">YOUR DAILY SELF-IMPROVEMENT COMPANION</div>
+<h1>Become better.<br>Live with purpose.</h1>
+<p>A meaningful journey towards improving your Imaan, Personality, Financial Life and Health. One day, one habit and one step at a time.</p>
+<a class="btn" href="#download">Discover Be Better →</a>
+</div>
 
-  <div class="hero-card">
-    <div class="symbol">⌃<br>⌃</div>
-    <h2>Be Better.</h2>
-    <p>Small steps. Meaningful growth.</p>
-    <p style="margin-top:20px">By Suzaan Shera</p>
-  </div>
+<div class="hero-card">
+<img class="hero-logo" src="logo.png" alt="Be Better logo">
+<h2>Be Better.</h2>
+<p>Small steps. Meaningful growth.</p>
+<p style="margin-top:20px">By Suzaan Shera</p>
+</div>
 </section>
 
 <section id="pillars">
-  <div class="eyebrow">A BALANCED APPROACH TO LIFE</div>
-  <h2 class="section-title">Four pillars of growth.</h2>
-  <p class="subtitle">
-    Focus on the important areas of life and
-    make consistent progress every day.
-  </p>
-
-  <div class="pillars">
-    <div class="pillar">
-      <div class="pillar-icon">☾</div>
-      <h3>Imaan</h3>
-      <p>Prayer, Quran, Tazbeeh and character. Strengthen your connection with Allah.</p>
-    </div>
-
-    <div class="pillar">
-      <div class="pillar-icon">✧</div>
-      <h3>Personality</h3>
-      <p>Communication, confidence, dressing sense and behaviour.</p>
-    </div>
-
-    <div class="pillar">
-      <div class="pillar-icon">↗</div>
-      <h3>Financial Life</h3>
-      <p>Develop skills, improve financial habits, read and keep learning.</p>
-    </div>
-
-    <div class="pillar">
-      <div class="pillar-icon">♡</div>
-      <h3>Health</h3>
-      <p>Healthy eating, walking, exercise and a better daily routine.</p>
-    </div>
-  </div>
+<div class="eyebrow">A BALANCED APPROACH TO LIFE</div>
+<h2 class="section-title">Four pillars of growth.</h2>
+<p class="subtitle">Focus on the important areas of life and make consistent progress every day.</p>
+<div class="pillars">
+<div class="pillar"><div class="pillar-icon">☾</div><h3>Imaan</h3><p>Prayer, Quran, Tazbeeh and character. Strengthen your connection with Allah.</p></div>
+<div class="pillar"><div class="pillar-icon">✧</div><h3>Personality</h3><p>Communication, confidence, dressing sense and behaviour.</p></div>
+<div class="pillar"><div class="pillar-icon">↗</div><h3>Financial Life</h3><p>Develop skills, improve financial habits, read and keep learning.</p></div>
+<div class="pillar"><div class="pillar-icon">♡</div><h3>Health</h3><p>Healthy eating, walking, exercise and a better daily routine.</p></div>
+</div>
 </section>
 
 <section id="journey">
-  <div class="showcase">
-    <div class="showcase-image">
-      <img src="home.jpg" alt="Be Better home screen"
-           onerror="this.style.display='none'">
-      <div class="placeholder">
-        Home screen preview
-        <p style="font-size:12px">Add your home.jpg screenshot</p>
-      </div>
-    </div>
-
-    <div class="showcase-copy">
-      <div class="eyebrow">YOUR DAILY JOURNEY</div>
-      <h2>Make every day count.</h2>
-      <p>
-        Keep track of your daily activities,
-        build consistency and observe your growth.
-      </p>
-      <ul class="feature-list">
-        <li>Daily progress tracking</li>
-        <li>Personal growth goals</li>
-        <li>Weekly consistency</li>
-        <li>Personal profile</li>
-      </ul>
-    </div>
-  </div>
+<div class="showcase">
+<div class="showcase-image">
+<img src="home.jpg" alt="Be Better home screen" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+<div class="placeholder">Home screen preview</div>
+</div>
+<div class="showcase-copy">
+<div class="eyebrow">YOUR DAILY JOURNEY</div>
+<h2>Make every day count.</h2>
+<p>Keep track of your daily activities, build consistency and observe your growth.</p>
+<ul class="feature-list">
+<li>Daily progress tracking</li>
+<li>Personal growth goals</li>
+<li>Weekly consistency</li>
+<li>Personal profile</li>
+</ul>
+</div>
+</div>
 </section>
 
 <section>
-  <div class="showcase">
-    <div class="showcase-copy">
-      <div class="eyebrow">YOUR PERSONAL SPACE</div>
-      <h2>Your journey. Your progress.</h2>
-      <p>
-        A space to reflect on your journey,
-        manage your goals and celebrate
-        the progress you make.
-      </p>
-    </div>
-
-    <div class="showcase-image">
-      <img src="profile.jpg" alt="Be Better profile screen"
-           onerror="this.style.display='none'">
-      <div class="placeholder">
-        Profile screen preview
-        <p style="font-size:12px">Add your profile.jpg screenshot</p>
-      </div>
-    </div>
-  </div>
+<div class="showcase">
+<div class="showcase-copy">
+<div class="eyebrow">YOUR PERSONAL SPACE</div>
+<h2>Your journey. Your progress.</h2>
+<p>A space to reflect on your journey, manage your goals and celebrate the progress you make.</p>
+</div>
+<div class="showcase-image">
+<img src="profile.jpg" alt="Be Better profile screen" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+<div class="placeholder">Profile screen preview</div>
+</div>
+</div>
 </section>
 
 <section id="download">
-  <div class="download-section">
-    <div class="eyebrow">START YOUR JOURNEY TODAY</div>
-    <h2 class="section-title">Be Better. Every day.</h2>
-    <p>
-      Take a step towards a more balanced,
-      disciplined and meaningful life.
-    </p>
-    <a class="btn"
-       href="https://github.com/SuzaanShera/Be-Better/releases/download/v1.0.0/app-debug.apk">
-       ↓ Download for Android
-    </a>
-    <p style="font-size:12px">Android · Version 1.0.0</p>
-  </div>
+<div class="download-section">
+<div class="eyebrow">START YOUR JOURNEY TODAY</div>
+<h2 class="section-title">Be Better. Every day.</h2>
+<p>Take a step towards a more balanced, disciplined and meaningful life.</p>
+<a class="btn" href="https://github.com/SuzaanShera/Be-Better/releases/download/v1.0.0/app-debug.apk">↓ Download for Android</a>
+<p style="font-size:12px">Android · Version 1.0.0</p>
+</div>
 </section>
-
 </main>
 
 <footer>
-  <strong>Be Better.</strong>
-  <p>Small steps. Meaningful growth.</p>
-  <p style="margin-top:10px">© 2027 Be Better. All rights reserved.</p>
+<strong>Be Better.</strong>
+<p>Small steps. Meaningful growth.</p>
+<p style="margin-top:10px">© 2027 Be Better. All rights reserved.</p>
 </footer>
-
 </body>
 </html>
